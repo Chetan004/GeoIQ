@@ -1,0 +1,159 @@
+aws configure
+ 1982  aws configure list
+ 1983  eksctl create cluster --name flask-demo --region ap-south-1 \
+ 1984  aws eks --region ap-south-1 update-kubeconfig --name flask-demo
+ 1985  kubectl get current-context
+ 1986  kubectl get current-contexts
+ 1987  kubectl config current-contexts
+ 1988  kubectl configure current-contexts
+ 1989  eksctl configure current-contexts
+ 1990  kubectl get nodes
+ 1991  kubectl config current-context
+ 1992  kubectl config get-context
+ 1993  kubectl config get-clusters
+ 1994  kubectl get nodes
+ 1995  kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+ 1996  kubectl delete -n kube-system deployment metrics-server
+ 1997  kubectl delete -n kube-system service metrics-server
+ 1998  kubectl delete clusterrolebinding system:metrics-server
+ 1999  kubectl delete clusterrolebinding metrics-server:system:auth-delegator
+ 2000  kubectl delete apiservice v1beta1.metrics.k8s.io
+ 2001  kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+ 2002  kubectl get pods -n kube-system | grep metrics-server
+ 2003  kubectl get pods -n kube-system | grep metrics-server -W
+ 2004  kubectl get pods -n kube-system | grep metrics-server -w
+ 2005  ls
+ 2006  mkdir flask-demo
+ 2007  cd flask-demo/
+ 2008  ls
+ 2009  ls -all
+ 2010  ll
+ 2011  nano postgres-statefulset.yaml
+ 2012  ls
+ 2013  cat postgres-statefulset.yaml
+ 2014  nano postgres-service.yaml
+ 2015  ls
+ 2016  kubectl create namespace flask-app
+ 2017  kubectl create secret generic postgres-secret   --namespace flask-app   --from-literal=username=flaskuser   --from-literal=password=flaskpass
+ 2018  kubectl create secret generic aws-credentials   --namespace flask-app   --from-literal=AWS_ACCESS_KEY_ID=<--->   --from-literal=AWS_SECRET_ACCESS_KEY=<---->
+ 2019  kubectl apply -f postgres-statefulset.yaml -n flask-app
+ 2020  kubectl apply -f postgres-service.yaml -n flask-app
+ 2021  kubectl get pods -n flask-app
+ 2022  kubectl get pods -n flask-app -w
+ 2023  kubectl get pods -n flask-app
+ 2024  kubectl describe pods postgres-0 -n flask-app
+ 2025  kubectl get storageclass
+ 2026  kubectl config get-contexts
+ 2027  kubectl config use-contexts kubectl get storageclass
+ 2028  kubectl config use-contexts eks-admin-context
+ 2029  kubectl config use-context eks-admin-context
+ 2030  ls
+ 2031  cd ..
+ 2032  ls
+ 2033  cd postgres/
+ 2034  ls
+ 2035  cat postgres.sh
+ 2036  ls
+ 2037  cat postgres-pvc.yaml
+ 2038  cat pstgres.yaml
+ 2039  kubectl config use-contexts flask-demo
+ 2040*
+ 2041  kubectl config get-contexts
+ 2042  kubectl get pods -n flask-app
+ 2043  kubectl config get-contexts
+ 2044  kubectl config use-context flask-demo
+ 2045  kubectl config use-context arn:aws:eks:ap-south-1:<account-id>:cluster/flask-demo
+ 2046  kubectl get pods -n flask-app
+ 2047  ls
+ 2048  cd ..
+ 2049  ll
+ 2050  cd flask-demo/
+ 2051  ls
+ 2052  kubectl delete -f postgres-statefulset.yaml -n flask-app
+ 2053  kubectl delete -f postgres-service.yaml -n flask-app
+ 2054  cd ../postgres/
+ 2055  ls
+ 2056  kubectl apply -f pstgres.yaml -n flask-app
+ 2057  kubectl get --all-namespaces
+ 2058  kubectl config get-contexts
+ 2059  kubectl get all -n flask-app
+ 2060  kubectl apply -f pstgres.yaml -n flask-app
+ 2061  nano pstgres.yaml
+ 2062  kubectl apply -f pstgres.yaml -n flask-app
+ 2063  kubectl get pods -n flask-app
+ 2064  kubectl describe pod postgres-6cf65d7495-ztpdc -n flask-app
+ 2065  kubectl get pvc -n flask-app
+ 2066  kubectl get sc
+ 2067  nano pstgres.yaml
+ 2068  kubectl get pods -n flask-app
+ 2069  kubectl get pv -n flask-app
+ 2070  kubectl get pvc -n flask-app
+ 2071  eksctl utils associate-iam-oidc-provider     --region ap-south-1     --cluster flask-demo     --approve
+ 2072  eksctl create addon --name aws-ebs-csi-driver     --cluster flask-demo     --region ap-south-1     --service-account-role-arn arn:aws:iam::<account-id>:role/AmazonEKS_EBS_CSI_DriverRole
+ 2073  ls
+ 2074  cd ../flask-demo/
+ 2075  ls
+ 2076  nano ebs.yaml
+ 2077  kubectl apply -f ebs.yaml -n flask-app
+ 2078  kubectl get sc
+ 2079  kubectl get pods -n flask-app
+ 2080  kubectl descibe pod postgres-6cf65d7495-ztpdc -n flask-app
+ 2081  kubectl describe pod postgres-6cf65d7495-ztpdc -n flask-app
+ 2082  cd ../postgres/
+ 2083  lss
+ 2084  ll
+ 2085  nano pstgres.yaml
+ 2086  kubectl get pods -n flask-app
+ 2087  kubectl describe pod postgres-6cf65d7495-ztpdc -n flask-app
+ 2088  kubectl get pods -n flask-app
+ 2089  kubectl delete pod postgres-6cf65d7495-ztpdc -n flask-app
+ 2090  kubectl get pods -n flask-app
+ 2091  kubectl describe pod postgres-6cf65d7495-ztpdc -n flask-app
+ 2092  kubectl describe pod postgres-6cf65d7495-ldzz2 -n flask-app
+ 2093  kubectl get sc
+ 2094  kubectl get pods -n flask-app
+ 2095  kubectl describe pod postgres-6cf65d7495-ldzz2 -n flask-app
+ 2096  cat pstgres.yaml
+ 2097  kubectl delete -f pstgres.yaml -n flask-app
+ 2098  kubectl get sc
+ 2099  kubectl get pv -n flask-app
+ 2100  kubectl apply -f pstgres.yaml -n flask-app
+ 2101  kubectl get pv -n flask-app
+ 2102  kubectl get pvc -n flask-app
+ 2103  kubectl get pods -n flask-app
+ 2104  kubectl logs postgres-6cf65d7495-hfclp -n flask-appk
+ 2105  kubectl logs postgres-6cf65d7495-hfclp -n flask-app
+ 2106  kubectl describe pods postgres-6cf65d7495-hfclp -n flask-app
+ 2107  kubectl get pods -n flask-app
+ 2108  kubectl describe pods postgres-6cf65d7495-hfclp -n flask-app
+ 2109  kubectl delete -f pstgres.yaml -n flask-app
+ 2110  cd ../flask-demo/
+ 2111  ls
+ 2112  cat postgres-statefulset.yaml
+ 2113  kubectl apply -f postgres-statefulset.yaml -n flask-app
+ 2114  kubectl get pods -n flask-app
+ 2115  ls
+ 2116  kubectl apply -f postgres-service.yaml -n flask-app
+ 2117  nano postgres-secret.yaml
+ 2118  kubectl get pods -n flask-app
+ 2119  cat postgres-statefulset.yaml
+ 2120  nano pvc.yaml
+ 2121  kubectl get pods -n flask-app
+ 2122  kubectl describe pod postgres-0 -n flask-app
+ 2123  ll
+ 2124  kubectl apply -f pvc.yaml -n flask-app
+ 2125  kubectl get pods -n flask-app
+ 2126  kubectl describe pod postgres-0 -n flask-app
+ 2127  nano postgres-statefulset.yaml
+ 2128  cat postgres-statefulset.yaml
+ 2129  nano postgres-statefulset.yaml
+ 2130  kubectl get pods -n flask-app
+ 2131  kubectl delete pod postgres-0 -n flask-app
+ 2132  kubectl get pods -n flask-app
+ 2133  nano pvc.yaml
+ 2134  kubectl delete pod postgres-0 -n flask-app
+ 2135  kubectl delete -f pvc.yaml -n flask-app
+ 2136  kubectl apply -f pvc.yaml -n flask-app
+ 2137  kubectl delete pod postgres-0 -n flask-app
+ 2138  kubectl get pods -n flask-app
+ 2139  history
